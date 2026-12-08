@@ -1,0 +1,199 @@
+% =====================================================================
+%  Worksheet: Logical operators in C (NOT, AND, OR) -- beginner level
+%  Compile:  tectonic logical_operators.tex            (student sheet)
+%            tectonic logical_operators_solution.tex   (with answers)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper, top=1.5cm, bottom=1.6cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+
+% ---------- answers switch -------------------------------------------
+\newif\ifanswers
+\ifdefined\showanswers \answerstrue \else \answersfalse \fi
+
+% ---------- colours (light, print friendly) ---------------------------
+\definecolor{brandTeal}{HTML}{5CC8E6}
+\colorlet{tealDeep}{brandTeal!55!black}
+\colorlet{tealTint}{brandTeal!12}
+\definecolor{codeGrey}{HTML}{F4F6F8}
+\definecolor{cmtRed}{HTML}{D32F2F}
+\definecolor{kwBlue}{HTML}{1565C0}
+\definecolor{strGreen}{HTML}{2E7D32}
+\definecolor{trueGreen}{HTML}{E3F4E8}
+\definecolor{falseRed}{HTML}{FBE7E7}
+
+% ---------- code style -------------------------------------------------
+\lstdefinestyle{csheet}{
+  language=C, basicstyle=\ttfamily\small, columns=fullflexible,
+  keepspaces=true, upquote=true,
+  keywordstyle=\color{kwBlue}\bfseries, stringstyle=\color{strGreen},
+  commentstyle=\color{cmtRed}\itshape, showstringspaces=false}
+\lstset{style=csheet}
+
+% ---------- page style -------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{gray}Programming in C -- Logical operators}
+\fancyfoot[C]{\small\color{gray}Teacher: Dr Benabderrezak}
+\fancyfoot[R]{\small\color{gray}Page \thepage/2}
+\setlength{\parindent}{0pt}
+
+\newcommand{\sect}[1]{\par\medskip
+  {\large\bfseries\color{tealDeep}#1}\par\vspace{1pt}
+  {\color{brandTeal}\rule{\linewidth}{0.8pt}}\par\smallskip}
+
+% truth-table cells
+\newcommand{\T}{\cellcolor{trueGreen}1}
+\newcommand{\F}{\cellcolor{falseRed}0}
+
+% exercise rows: number | code | output
+\newcounter{ex}
+\newcommand{\ans}[1]{\ifanswers{\color{cmtRed}\bfseries\ttfamily #1}\fi}
+\newcommand{\gap}{\rule[-1.3ex]{0pt}{4.4ex}}   % room to write
+\newcommand{\exgroup}[1]{%
+  \multicolumn{3}{l}{\cellcolor{tealTint}\rule{0pt}{2.6ex}%
+    \bfseries\color{tealDeep}#1}\\ \hline}
+
+\begin{document}
+
+% ======================= HEADER =======================================
+\begin{tcolorbox}[colback=tealTint, colframe=brandTeal, boxrule=0.6pt,
+                  arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt]
+  {\LARGE\bfseries\color{tealDeep} Logical Operators in C:
+   \texttt{!}~~\texttt{\&\&}~~\texttt{||}}
+  \ifanswers\hfill{\large\bfseries\color{cmtRed}ANSWER KEY}\fi\\[3pt]
+  {\small Teacher: \textbf{Dr Benabderrezak} \quad Level: Beginner \hfill
+   Name: \rule{3.6cm}{0.4pt}\enspace Group: \rule{1.6cm}{0.4pt}}
+\end{tcolorbox}
+
+% ======================= 1. DEFINITIONS ===============================
+\sect{1. True and false in C}
+C has no special word for \emph{true} or \emph{false} in a condition. It uses numbers:
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+  \item \textbf{0} means \textbf{false}.
+  \item \textbf{Any other number} (\texttt{1}, \texttt{7}, \texttt{-3}, \dots) means \textbf{true}.
+  \item A logical operator always gives \textbf{1} (true) or \textbf{0} (false).
+        So \lstinline`printf("%d", 5 > 2);` prints \texttt{1}.
+\end{itemize}
+
+\sect{2. The three logical operators}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.5cm}|p{1.5cm}|p{6.3cm}|p{5.0cm}|}
+  \hline\rowcolor{tealTint}
+  \textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example}\\
+  \hline
+  \texttt{\large !}  & NOT & Reverses the value: true becomes false, false becomes true. & \lstinline`!(age > 18)`\\ \hline
+  \texttt{\large \&\&} & AND & True only if \textbf{both} sides are true.   & \lstinline`age > 12 && age < 20`\\ \hline
+  \texttt{\large ||} & OR  & True if \textbf{at least one} side is true. & \lstinline`day == 6 || day == 7`\\ \hline
+\end{tabular}
+
+\sect{3. Truth tables}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|}
+  \hline
+  \rowcolor{tealTint}\texttt{A} & \texttt{!A}\\ \hline
+  0 & \T\\ \hline
+  1 & \F\\ \hline
+  \multicolumn{2}{c}{\small\textbf{NOT}}
+\end{tabular}
+\hspace{1.4cm}
+\begin{tabular}{|c|c|c|}
+  \hline
+  \rowcolor{tealTint}\texttt{A} & \texttt{B} & \texttt{A \&\& B}\\ \hline
+  0 & 0 & \F\\ \hline
+  0 & 1 & \F\\ \hline
+  1 & 0 & \F\\ \hline
+  1 & 1 & \T\\ \hline
+  \multicolumn{3}{c}{\small\textbf{AND}}
+\end{tabular}
+\hspace{1.4cm}
+\begin{tabular}{|c|c|c|}
+  \hline
+  \rowcolor{tealTint}\texttt{A} & \texttt{B} & \texttt{A || B}\\ \hline
+  0 & 0 & \F\\ \hline
+  0 & 1 & \T\\ \hline
+  1 & 0 & \T\\ \hline
+  1 & 1 & \T\\ \hline
+  \multicolumn{3}{c}{\small\textbf{OR}}
+\end{tabular}
+\end{center}
+
+\sect{4. Good to know}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Order (priority):} \texttt{!} first, then comparisons
+        (\texttt{< > <= >= == !=}), then \texttt{\&\&}, then \texttt{||}.
+        Example: \lstinline`1 || 0 && 0` is read as \lstinline`1 || (0 && 0)`.
+        Use parentheses when in doubt.
+  \item \textbf{Short-circuit:} C stops as soon as it knows the answer.
+        In \lstinline`A && B`, if \texttt{A} is false, \texttt{B} is \emph{not} evaluated.
+        In \lstinline`A || B`, if \texttt{A} is true, \texttt{B} is \emph{not} evaluated.
+  \item Do not confuse \texttt{\&\&} with \texttt{\&}, or \texttt{||} with \texttt{|}
+        (those are bitwise operators).
+\end{itemize}
+
+% ======================= 5. PRACTICE ==================================
+\sect{5. Practice: what does each program print?}
+Each piece of code is inside \lstinline`int main(void)` with \lstinline`#include <stdio.h>`.
+Write the exact output in the right column.
+\ifanswers\else\ Then check your answers with Code::Blocks.\fi
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.6cm}|p{11.6cm}|>{\centering\arraybackslash}p{3.6cm}|}
+  \hline
+  \rowcolor{tealTint}\textbf{\#} & \textbf{Code C} & \textbf{Output}\\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{tealTint}\textbf{\#} & \textbf{Code C} & \textbf{Output}\\ \hline
+  \endhead
+  \hline
+  \endfoot
+  \exgroup{Part A -- NOT, AND, OR with numbers}
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", !0);`            & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", !1);`            & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", !7);`            & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", 1 && 0);`        & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", 1 && 1);`        & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", 0 || 0);`        & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", 0 || 1);`        & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", !!5);`  \hfill{\small\color{cmtRed}\itshape two NOTs}  & \ans{1}\\ \hline
+  \exgroup{Part B -- With variables and comparisons}
+  \stepcounter{ex}\theex & \gap\lstinline`int a = 3, b = 0;  printf("%d", a && b);`  & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int a = 3, b = 0;  printf("%d", a || b);`  & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", !(3 > 2));`                   & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int age = 20;  printf("%d", age >= 18 && age < 65);` & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int x = 5;  printf("%d", x > 10 || x < 0);`          & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int n = 4;  printf("%d", n % 2 == 0 && n > 0);`      & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`char c = 'b';  printf("%d", c >= 'a' && c <= 'z');`  & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int t = 25;  printf("%d", !(t < 10 || t > 30));`     & \ans{1}\\ \hline
+  \exgroup{Part C -- Priority of operators}
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", 1 || 0 && 0);`   & \ans{1}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", (1 || 0) && 0);` & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`printf("%d", !0 && 0);`       & \ans{0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int p = 1, q = 0;  printf("%d %d", !(p && q), !p || !q);` & \ans{1 1}\\ \hline
+  \exgroup{Part D -- Conditions in if and short-circuit}
+  \stepcounter{ex}\theex & \gap\lstinline`int rain = 0, sun = 1;`\newline
+                           \lstinline`if (!rain && sun) printf("Go out");`\newline
+                           \lstinline`else printf("Stay home");`                   & \ans{Go out}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int n = -3;`\newline
+                           \lstinline`if (n > 0 || n == -3) printf("yes");`\newline
+                           \lstinline`else printf("no");`                          & \ans{yes}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int x = 0;`\newline
+                           \lstinline`if (x != 0 && 10 / x > 1) printf("A");`\newline
+                           \lstinline`else printf("B");`                           & \ans{B}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int a = 0;  int r = 1 || ++a;  printf("%d %d", r, a);` & \ans{1 0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int a = 0;  int r = 0 && ++a;  printf("%d %d", r, a);` & \ans{0 0}\\ \hline
+  \stepcounter{ex}\theex & \gap\lstinline`int a = 0;  int r = 1 && ++a;  printf("%d %d", r, a);` & \ans{1 1}\\ \hline
+\end{longtable}
+
+\end{document}
